@@ -1,0 +1,19 @@
+{% extends  "base.html" %}
+{% block content %}
+    {% if fields %}
+        <div class="grid p-4 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {% for field, crops in fields.items() %}
+                <div class="bg-white p-4 rounded-xl shadow hover:shadow-lg transition flex flex-col">
+                    <h3 class="font-bold text-lg">{{ field.replace("field_0", "Field ") }} - Best Crop on Aggregate</h3>
+                    <a>Crop Name: {{ crops[0].crop | capitalize}}</a>
+                    <a>Predicted Yield (t/ha): {{ '%0.2f'| format(crops[0].yield|float) }}</a>
+                    <a href="{{ url_for('view_field', field_id=field) }}" class="border-blue-200 text-blue-600 px-3 py-1 rounded-full mt-auto self-end hover:border-transparent hover:bg-blue-600 hover:text-white active:bg-blue-700">
+                      View Field Details
+                    </a>
+                </div>
+          {% endfor %}
+        </div>
+    {% else %}
+        <p>No fields found.</p>
+    {%  endif %}
+{% endblock %}

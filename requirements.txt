@@ -1,0 +1,6 @@
+pandas
+Flask>=2.2
+word2number
+torch
+torchvision
+scikit-learn

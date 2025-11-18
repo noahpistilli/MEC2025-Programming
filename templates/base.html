@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+     <title>{% block title %}MEC2025{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-800 font-sans min-h-screen flex flex-col">
+    <header class="p-3 shadow-md bg-white rounded-xl mb-4">
+        <div class="container mx-auto px-2 py-4 flex justify-between items-center">
+            <a class="text-3xl font-bold text-black-600">Old MAC</a>
+            <a href="/" class="absolute left-1/2 transform -translate-x-1/2 rounded-full bg-zinc-500 hover:bg-zinc-400 text-white font-bold py-2 px-4 rounded">
+            Home
+            </a>
+            <a class="text-2xl font-bold text-black-600">Team L33tCode Demons</a>
+        </div>
+    </header>
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+    <footer class="text-sm self-center ">© 2025 Multifaceted Agricultural Consultant</footer>
+</body>
+</html>

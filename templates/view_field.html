@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %} Field Details {% endblock %}
+{% block content %}
+<h1 class="text-3xl font-bold p-4">{{ field.replace("field_0", "Field ") }} Details</h1>
+
+<div class="grid p-4 gap-4 sm:grid-cols-2 lg:grid-cols-3 items-end">
+
+    {% set podium = [crops[1], crops[0], crops[2]] %} {# Swap rank 1 and 2 #}
+    {% for crop in podium %}
+        {% if loop.index == 1 %}
+            {% set color = "text-slate-400" %}
+            {% set height = "h-40" %}
+            {% set size = "text-xl" %}
+            {% set rank = 2 %}
+        {% elif loop.index == 2 %}
+            {% set color = "text-yellow-500" %}
+            {% set height = "h-48" %}
+            {% set size = "text-2xl" %}
+            {% set rank = 1 %}
+        {% elif loop.index == 3 %}
+            {% set color = "text-amber-800" %}
+            {% set height = "h-32" %}
+            {% set size = "text-lg" %}
+            {% set rank = 3 %}
+        {% endif %}
+
+        <div class="bg-white p-4 rounded-xl self-end shadow hover:shadow-lg transition {{ height }} justify-center flex flex-col items-center">
+            <h3 class="{{ size }}">Crop Name: {{ crop.crop | capitalize }}</h3>
+            <a>Predicted Yield (t/ha): {{ '%0.2f'| format(crops[0].yield|float) }}</a>
+            <h3 class="font-bold {{ color }} {{ size }}">Rank #{{ rank }}</h3>
+        </div>
+    {% endfor %}
+
+    {% for crop in crops[3:] %}
+        <div class="bg-white p-4 rounded-xl shadow hover:shadow-lg transition flex flex-col">
+            <h3>Crop Name: {{ crop.crop | capitalize }}</h3>
+            <a>Predicted Yield (t/ha): {{ '%0.2f'| format(crop.yield|float) }}</a>
+            <h3 class="font-bold text-black">Rank #{{ loop.index + 3 }}</h3>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}
